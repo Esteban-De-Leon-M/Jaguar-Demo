@@ -1,0 +1,421 @@
+:root{
+    --primary:#00ff0a;
+    --primary-hover:#339d1c;
+    --glass:rgba(255,255,255,.25);
+    --glass-hover:rgba(105,226,118,.35);
+    --input-bg:#f0e6d6;
+    --radius:10px;
+    --shadow:0 4px 12px rgba(0,0,0,.3);
+    --focus:0 0 0 3px rgba(0,255,10,.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    background:url("../imagenes/fondo-jaguar.jpg")
+    center/cover fixed no-repeat;
+}
+
+/*
+========================================
+HEADER
+========================================
+*/
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+
+.flex{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.image-left{
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.title-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.jaguar-title{
+    margin:0;
+    color:var(--primary);
+    font-family:"Engravers MT",serif;
+    font-size:3rem;
+}
+
+.subtitle{
+    margin-top:5px;
+    text-align:center;
+    color:var(--primary);
+    font-family:"Engravers MT",serif;
+    font-size:.75rem;
+}
+
+#backButton{
+    border:none;
+    padding:15px 20px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#000;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+#backButton:hover{
+    background:var(--primary-hover);
+}
+
+#backButton:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+/*
+========================================
+MAIN
+========================================
+*/
+
+main{
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1600px;
+    padding:35px;
+    border-radius:var(--radius);
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    box-shadow:var(--shadow);
+}
+
+.container h1,
+.container h2{
+    text-align:center;
+    color:#fff;
+    margin-bottom:20px;
+}
+
+/*
+========================================
+BUSCADOR
+========================================
+*/
+
+#searchForm{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+label{
+    color:#000;
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    border:none;
+    padding:12px;
+    border-radius:var(--radius);
+    background:var(--input-bg);
+    color:#333;
+    font-size:1rem;
+}
+
+input:focus{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+#searchBtn{
+    border:none;
+    padding:15px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#000;
+    font-size:1rem;
+    font-weight:700;
+    transition:.3s;
+}
+
+#searchBtn:hover{
+    background:var(--primary-hover);
+}
+
+#searchBtn:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+.error-message{
+    color:#ff0000;
+    font-size:.9rem;
+    font-weight:600;
+}
+
+/*
+========================================
+RESULTADOS
+========================================
+*/
+
+#result{
+    margin-top:30px;
+}
+
+.table-wrapper{
+    width:100%;
+    overflow-x:auto;
+    border-radius:var(--radius);
+}
+
+#resultTable{
+    width:100%;
+    min-width:1800px;
+    border-collapse:collapse;
+    background:#fff;
+    table-layout:auto;
+}
+
+#resultTable th{
+    background:var(--primary);
+    color:#000;
+    padding:14px 12px;
+    text-align:center;
+    white-space:nowrap;
+    font-weight:700;
+}
+
+#resultTable td{
+    padding:12px;
+    text-align:center;
+    vertical-align:middle;
+
+    white-space:nowrap;
+
+    border:1px solid rgba(0,0,0,.15);
+}
+
+#resultTable td > *{
+    display:inline-block;
+    margin:0 6px;
+}
+
+#resultTable tbody tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+#resultTable tbody tr:hover{
+    background:rgba(0,255,10,.08);
+}
+
+#resultTable a{
+    color:#0066cc;
+    font-weight:600;
+    text-decoration:none;
+}
+
+#resultTable a:hover{
+    text-decoration:underline;
+}
+
+/*
+========================================
+BOTONES TABLA
+========================================
+*/
+
+.BtnModal{
+    border:none;
+    padding:10px 15px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#000;
+    font-weight:600;
+    transition:.3s;
+}
+
+.BtnModal:hover{
+    background:var(--primary-hover);
+}
+
+/*
+========================================
+MODAL
+========================================
+*/
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.25s ease;
+
+    z-index:9999;
+}
+
+.modal-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-content{
+    width:min(90%,500px);
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:16px;
+
+    padding:24px;
+
+    text-align:center;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.modal-content h3{
+    margin-bottom:15px;
+}
+
+.modal-content p{
+    margin-bottom:20px;
+}
+
+.modal-content input{
+    margin-bottom:20px;
+}
+
+.modal-actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin-top:20px;
+}
+
+.btn-primary,
+.btn-secondary{
+    border:none;
+    padding:12px 24px;
+    cursor:pointer;
+    border-radius:var(--radius);
+
+    background:var(--primary);
+
+    color:#000;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover{
+    background:var(--primary-hover);
+}
+
+/*
+========================================
+CANVAS
+========================================
+*/
+
+#barcodeCanvas{
+    display:none;
+}
+
+/*
+========================================
+ACCESIBILIDAD
+========================================
+*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .flex{
+        flex-direction:column;
+    }
+
+    .jaguar-title{
+        font-size:2.2rem;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    #backButton{
+        width:100%;
+        max-width:300px;
+    }
+
+    .modal-actions{
+        flex-direction:column;
+    }
+
+}

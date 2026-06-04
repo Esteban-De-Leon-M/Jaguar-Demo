@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Referencia | Jaguar Demo</title>
+    <link rel="icon" href="assets/imagenes/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/estilo-buscador-referencia.css">
+</head>
+<body>
+    <header>
+        <div class="flex">
+            <img
+                src="assets/imagenes/logo.png"
+                alt="Logo Jaguar"
+                class="image-left"
+            >
+            <div class="title-container">
+                <h1 class="jaguar-title">Jaguar</h1>
+                <p class="subtitle">
+                    Sistema de generación código de barras
+                </p>
+            </div>
+        </div>
+        <button id="backButton" type="button">
+            Volver
+        </button>
+    </header>
+    <main>
+        <div class="container">
+            <h1>Buscar Referencia</h1>
+            <form id="searchForm">
+                <label for="id_referencia">
+                    Ingrese la Referencia o documento:
+                </label>
+                <input
+                    type="text"
+                    id="id_referencia"
+                    name="id_referencia"
+                    placeholder="Formato: Cédula+Año+Consecutivo. Ej: 1002372874240001"
+                    required
+                >
+                <button type="submit" id="searchBtn">
+                    Buscar
+                </button>
+                <span
+                    id="error-id_referencia"
+                    class="error-message"
+                ></span>
+            </form>
+            <div id="result" style="display:none;">
+                <h2>Resultados de la búsqueda</h2>
+                <div class="table-wrapper">
+                    <table id="resultTable">
+                        <thead>
+                            <tr>
+                                <th>Referencia</th>
+                                <th>Tipo Documento</th>
+                                <th>Documento</th>
+                                <th>Nombre y apellido / Razón social</th>
+                                <th>Correo</th>
+                                <th>Celular</th>
+                                <th>Número Vital o Radicado</th>
+                                <th>Valor</th>
+                                <th>Asunto</th>
+                                <th>Creador</th>
+                                <th>Fecha Creación</th>
+                                <th>Pago Realizado</th>
+                                <th>Fecha Pago Realizado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <canvas
+                id="barcodeCanvas"
+                style="display:none;"
+            ></canvas>
+            <!-- Modal de confirmación -->
+            <div
+            id="confirmModal" 
+            class="modal-overlay"
+            >
+                <div class="modal-content">
+                    <h3>Confirmar cambio de estado</h3>
+                    <p>
+                        ¿Está seguro de que desea cambiar el estado del pago?
+                    </p>
+                    <input
+                        type="text"
+                        id="mail"
+                        name="mail"
+                        placeholder="Coloque el link del archivo"
+                    >
+                    <div class="modal-actions">
+                        <button
+                            id="confirmYes"
+                            class="btn-primary"
+                        >
+                            Sí
+                        </button>
+                        <button
+                            id="confirmNo"
+                            class="btn-secondary"
+                        >
+                            No
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div id="infoModal" class="modal-overlay">
+                <div class="modal-content">
+                    <h3>Información</h3>
+                    <p id="infoModalMessage"></p>
+                    <div class="modal-actions">
+                        <button
+                            id="infoModalAcceptBtn"
+                            class="btn-primary"
+                            type="button">
+                            Aceptar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+<script>
+const usuario_tesoreria = true;
+</script>
+<script src="assets/js/script-buscador-referencia.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+</body>
+</html>

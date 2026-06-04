@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generador de códigos de barra | Jaguar Demo</title>
+
+    <link rel="icon" href="assets/imagenes/logo.png" type="image/x-icon">
+
+    <link rel="stylesheet"
+          href="assets/css/estilo-generacion-codigo-de-barras.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="flex">
+
+        <img
+            src="assets/imagenes/logo.png"
+            alt="Logo Jaguar"
+            class="image-left"
+        >
+
+        <div class="title-container">
+            <h1 class="jaguar-title">Jaguar</h1>
+            <p class="subtitle">
+                Sistema de generación código de barras
+            </p>
+        </div>
+
+    </div>
+
+    <button id="backButton" type="button">
+        Volver
+    </button>
+
+</header>
+
+<main>
+
+    <div class="form-container">
+
+        <h2>Generador de Códigos de Barra</h2>
+
+        <form id="barcodeForm">
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="tipo-documento">
+                        Tipo de Documento
+                    </label>
+
+                    <select
+                        name="tipo-documento"
+                        id="tipo-documento"
+                    >
+                        <option value="0">
+                            Seleccione tipo de documento...
+                        </option>
+
+                        <option value="C.C.">C.C.</option>
+                        <option value="C.E.">C.E.</option>
+                        <option value="NIT.">NIT.</option>
+
+                    </select>
+
+                    <span
+                        class="error-msg"
+                        id="error-tipo-documento"
+                    ></span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="documento">
+                        Documento
+                    </label>
+
+                    <input
+                        type="text"
+                        name="documento"
+                        id="documento"
+                        placeholder="Documento"
+                        maxlength="13"
+                    >
+
+                    <button
+                        type="button"
+                        id="checkDocumentBtn"
+                    >
+                        Comprobar
+                    </button>
+
+                    <span
+                        class="error-msg"
+                        id="error-documento"
+                    ></span>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="nombres">
+                        Nombres y Apellido / Razón social
+                    </label>
+
+                    <input
+                        type="text"
+                        name="nombres"
+                        id="nombres"
+                        placeholder="Nombres"
+                        maxlength="40"
+                    >
+
+                    <span
+                        class="error-msg"
+                        id="error-nombres"
+                    ></span>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="correo">
+                        Correo Electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        name="correo"
+                        id="correo"
+                        placeholder="Correo Electrónico"
+                        maxlength="100"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="celular">
+                        Número de Celular
+                    </label>
+
+                    <input
+                        type="tel"
+                        name="celular"
+                        id="celular"
+                        placeholder="Número de Celular"
+                        maxlength="12"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="numero-vital">
+                        Número VITAL o Número de Radicado
+                    </label>
+
+                    <input
+                        type="text"
+                        name="numero-vital"
+                        id="numero-vital"
+                        placeholder="Número de VITAL o Número de Radicado"
+                        maxlength="22"
+                    >
+
+                    <span
+                        class="error-msg"
+                        id="error-numero-vital"
+                    ></span>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="valor-pagar">
+                        Valor a Pagar
+                    </label>
+
+                    <input
+                        type="text"
+                        name="valor-pagar"
+                        id="valor-pagar"
+                        placeholder="Valor a pagar"
+                        maxlength="18"
+                    >
+
+                    <span
+                        class="error-msg"
+                        id="error-valor-pagar"
+                    ></span>
+
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group full-width">
+
+                    <label for="asunto">
+                        Asunto
+                    </label>
+
+                    <textarea
+                        name="asunto"
+                        id="asunto"
+                        rows="4"
+                        placeholder="Copie el asunto del oficio y péguelo aquí..."
+                    ></textarea>
+
+                    <span
+                        class="error-msg"
+                        id="error-asunto"
+                    ></span>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                id="submitBtn"
+                disabled
+            >
+                Generar Código de Barras
+            </button>
+
+        </form>
+
+        <div class="barcode-result">
+
+            <canvas
+                id="barcodeCanvas"
+                style="display:none;"
+            ></canvas>
+
+            <p
+                id="paymentReference"
+                style="display:none;"
+            >
+                Esta es tu referencia de pago:
+                <span id="referenceText"></span>
+            </p>
+
+        </div>
+
+        <button
+            id="downloadBtn"
+            style="display:none;"
+        >
+            Descargar Código de Barras
+        </button>
+
+    </div>
+
+</main>
+
+<!-- Modal informativo -->
+<div id="infoModal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-content">
+        <h3>Aviso</h3>
+
+        <p id="infoModalMessage">
+            Documento no encontrado.
+        </p>
+
+        <div class="modal-actions">
+            <button id="infoModalAcceptBtn" type="button">
+                Aceptar
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/script-generacion-de-codigo-de-barras.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+</body>
+</html>

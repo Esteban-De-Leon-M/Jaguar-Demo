@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- =========================
+         META CONFIG
+    ========================== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jaguar | Sistema de generación código de barras</title>
+
+    <link rel="icon" href="assets/imagenes/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/estilo-pagina-principal.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         ACCESIBILIDAD
+    ========================== -->
+    <a href="#main-content" class="skip-link">
+        Saltar al contenido principal
+    </a>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header>
+
+        <img
+            src="assets/imagenes/logo.png"
+            alt="Logo de Jaguar"
+            class="image-left"
+        >
+
+        <div class="title-container">
+
+            <h1 class="jaguar-title">
+                Jaguar
+            </h1>
+
+            <p class="subtitle">
+                Sistema de generación código de barras
+            </p>
+
+        </div>
+
+    </header>
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================== -->
+    <main id="main-content">
+
+        <section class="container">
+
+            <!-- =========================
+                 GENERADOR
+            ========================== -->
+            <div
+                class="icon-container"
+                id="codigo-de-barra"
+                role="button"
+                tabindex="0"
+                aria-label="Abrir generador de código de barras"
+            >
+
+                <img
+                    src="assets/iconos/codigo-de-barras.png"
+                    alt=""
+                    class="main-icon"
+                    aria-hidden="true"
+                >
+
+                <p>
+                    Generar código de barra
+                </p>
+
+            </div>
+
+            <!-- =========================
+                 BUSCADOR
+            ========================== -->
+            <div
+                class="icon-container"
+                id="buscador-de-referencia"
+                role="button"
+                tabindex="0"
+                aria-label="Abrir buscador de referencia"
+            >
+
+                <img
+                    src="assets/iconos/evaluacion.png"
+                    alt=""
+                    class="main-icon"
+                    aria-hidden="true"
+                >
+
+                <p>
+                    Buscador de referencia
+                </p>
+
+            </div>
+
+            <!-- =========================
+                 ACCIONES
+            ========================== -->
+            <div class="button-container">
+
+                <button
+                    id="boton-cerrar-sesion"
+                    class="cerrar-sesion"
+                    type="button"
+                    aria-label="Cerrar sesión"
+                >
+                    Cerrar sesión
+                </button>
+
+                <button
+                    id="boton-usuario"
+                    class="usuario"
+                    type="button"
+                    aria-label="Usuario actual"
+                >
+                    Usuario
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =========================
+         MODAL CERRAR SESIÓN
+    ========================== -->
+    <div
+        class="modal-overlay"
+        id="logout-modal"
+        aria-hidden="true"
+    >
+
+        <div
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="logout-title"
+            aria-describedby="logout-description"
+        >
+
+            <h2 id="logout-title">
+                Cerrar sesión
+            </h2>
+
+            <p id="logout-description">
+                ¿Desea salir de la demo de Jaguar?
+            </p>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="modal-btn modal-cancel"
+                    id="cancel-logout"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="modal-btn modal-confirm"
+                    id="confirm-logout"
+                >
+                    Salir
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script src="assets/js/script-pagina-principal.js"></script>
+
+</body>
+
+</html>

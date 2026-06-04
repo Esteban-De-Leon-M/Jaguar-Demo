@@ -1,0 +1,263 @@
+:root{
+    --primary:#00ff0a;
+    --danger:rgba(255,0,0,.45);
+    --danger-hover:rgba(255,0,0,.7);
+    --glass:rgba(255,255,255,.25);
+    --glass-hover:rgba(105,226,118,.5);
+    --radius:10px;
+    --shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    background:url("../imagenes/fondo-jaguar.jpg") center/cover fixed no-repeat;
+}
+
+.skip-link{
+    position:absolute;
+    left:-9999px;
+}
+
+.skip-link:focus{
+    top:20px;
+    left:20px;
+    z-index:10000;
+    padding:10px 15px;
+    color:#000;
+    background:#fff;
+    border-radius:var(--radius);
+}
+
+header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+}
+
+.image-left{
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.title-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.jaguar-title{
+    font-family:"Engravers MT",serif;
+    font-size:3rem;
+    color:var(--primary);
+}
+
+.subtitle{
+    margin-top:5px;
+    text-align:center;
+    font-family:"Engravers MT",serif;
+    font-size:.75rem;
+    color:var(--primary);
+}
+
+main{
+    display:flex;
+    align-items:center;
+    min-height:calc(100vh - 140px);
+    padding:20px 50px;
+}
+
+.container{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+    width:100%;
+    max-width:650px;
+}
+
+.icon-container{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:25px;
+    cursor:pointer;
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.icon-container:hover{
+    background:var(--glass-hover);
+    transform:translateY(-3px);
+}
+
+.icon-container:focus,
+button:focus{
+    outline:3px solid var(--primary);
+    outline-offset:3px;
+}
+
+.main-icon{
+    width:80px;
+    height:80px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.icon-container p{
+    color:#111;
+    font-size:1.8rem;
+    font-weight:700;
+}
+
+.button-container{
+    display:flex;
+    gap:10px;
+}
+
+.cerrar-sesion,
+.usuario{
+    border:none;
+    padding:15px;
+    font-size:1rem;
+    border-radius:var(--radius);
+}
+
+.cerrar-sesion{
+    flex:1;
+    color:#fff;
+    cursor:pointer;
+    background:var(--danger);
+    transition:.3s;
+}
+
+.cerrar-sesion:hover{
+    background:var(--danger-hover);
+}
+
+.usuario{
+    flex:2;
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(4px);
+    z-index:9999;
+}
+
+.modal-overlay.active{
+    display:flex;
+}
+
+.modal{
+    width:90%;
+    max-width:400px;
+    padding:25px;
+    text-align:center;
+    background:var(--glass);
+    backdrop-filter:blur(15px);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    animation:modalShow .2s ease;
+}
+
+.modal h2{
+    margin-bottom:10px;
+    color:var(--primary);
+}
+
+.modal p{
+    margin-bottom:20px;
+    color:#111;
+}
+
+.modal-actions{
+    display:flex;
+    gap:10px;
+}
+
+.modal-btn{
+    flex:1;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    transition:.3s;
+}
+
+.modal-cancel{
+    background:#d1d1d1;
+}
+
+.modal-cancel:hover{
+    background:#bcbcbc;
+}
+
+.modal-confirm{
+    color:#fff;
+    background:var(--danger);
+}
+
+.modal-confirm:hover{
+    background:var(--danger-hover);
+}
+
+@keyframes modalShow{
+    from{
+        opacity:0;
+        transform:scale(.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@media (max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .jaguar-title{
+        font-size:2.2rem;
+    }
+
+    main{
+        justify-content:center;
+        padding:20px;
+    }
+
+    .icon-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .icon-container p{
+        font-size:1.3rem;
+    }
+
+    .button-container,
+    .modal-actions{
+        flex-direction:column;
+    }
+}

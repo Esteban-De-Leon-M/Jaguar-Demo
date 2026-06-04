@@ -1,0 +1,450 @@
+:root{
+    --primary:#00ff0a;
+    --primary-hover:#339d1c;
+    --glass:rgba(255,255,255,.25);
+    --glass-hover:rgba(105,226,118,.35);
+    --input-bg:#f0e6d6;
+    --radius:10px;
+    --shadow:0 4px 12px rgba(0,0,0,.3);
+    --focus:0 0 0 3px rgba(0,255,10,.35);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:Arial,Helvetica,sans-serif;
+    background:url("../imagenes/fondo-jaguar.jpg")
+    center/cover fixed no-repeat;
+}
+
+/*
+========================================
+HEADER
+========================================
+*/
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    padding:20px;
+    flex-wrap:wrap;
+}
+
+.flex{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.image-left{
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.title-container{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.jaguar-title{
+    margin:0;
+    color:var(--primary);
+    font-family:"Engravers MT",serif;
+    font-size:3rem;
+}
+
+.subtitle{
+    margin-top:5px;
+    text-align:center;
+    color:var(--primary);
+    font-family:"Engravers MT",serif;
+    font-size:.75rem;
+}
+
+#backButton{
+    border:none;
+    padding:15px 20px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#000;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+#backButton:hover{
+    background:var(--primary-hover);
+}
+
+#backButton:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+/*
+========================================
+MAIN
+========================================
+*/
+
+main{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+}
+
+.form-container{
+    width:100%;
+    max-width:700px;
+    padding:35px;
+    border-radius:var(--radius);
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    box-shadow:var(--shadow);
+}
+
+.form-container h2{
+    margin-bottom:25px;
+    text-align:center;
+    color:#fff;
+}
+
+/*
+========================================
+FORMULARIO
+========================================
+*/
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.form-row{
+    display:flex;
+    gap:20px;
+    width:100%;
+}
+
+.form-group{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.full-width{
+    width:100%;
+}
+
+label{
+    margin-bottom:6px;
+    color:#000;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    border:none;
+    padding:12px;
+    border-radius:var(--radius);
+    background:var(--input-bg);
+    color:#333;
+    font-size:1rem;
+    transition:.3s;
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+.error-msg{
+    min-height:18px;
+    margin-top:5px;
+    font-size:.85rem;
+    color:#ff0000;
+}
+
+/*
+========================================
+BOTÓN COMPROBAR
+========================================
+*/
+
+#checkDocumentBtn{
+    margin-top:10px;
+    border:none;
+    padding:12px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#000;
+    font-size:1rem;
+    font-weight:600;
+    transition:.3s;
+}
+
+#checkDocumentBtn:hover{
+    background:var(--primary-hover);
+}
+
+#checkDocumentBtn:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+/*
+========================================
+BOTÓN GENERAR
+========================================
+*/
+
+#submitBtn{
+    width:100%;
+    border:none;
+    padding:15px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#fff;
+    font-size:1.1rem;
+    font-weight:700;
+    transition:.3s;
+}
+
+#submitBtn:hover:not(:disabled){
+    background:var(--primary-hover);
+}
+
+#submitBtn:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+#submitBtn:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+/*
+========================================
+CÓDIGO DE BARRAS
+========================================
+*/
+
+#barcodeCanvas{
+    display:block;
+    margin:25px auto 0;
+    max-width:100%;
+    height:auto;
+}
+
+#paymentReference{
+    margin-top:15px;
+    text-align:center;
+    font-weight:700;
+    color:#fff;
+}
+
+#referenceText{
+    color:var(--primary);
+}
+
+/*
+========================================
+BOTÓN DESCARGAR
+========================================
+*/
+
+#downloadBtn{
+    display:block;
+    margin:20px auto 0;
+    border:none;
+    padding:15px 20px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    background:var(--primary);
+    color:#fff;
+    font-size:1rem;
+    font-weight:700;
+    transition:.3s;
+}
+
+#downloadBtn:hover{
+    background:var(--primary-hover);
+}
+
+#downloadBtn:focus-visible{
+    outline:none;
+    box-shadow:var(--focus);
+}
+
+/* ==========================
+   MODAL
+========================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .25s ease;
+
+    z-index: 9999;
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: min(90%, 420px);
+
+    background: rgba(255,255,255,.95);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.modal-content p {
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+}
+
+#infoModalAcceptBtn {
+    padding: 12px 24px;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    background: #52f82e;
+
+    color: #000;
+
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+#infoModalAcceptBtn:hover {
+    background: #339d1c;
+}
+
+/*
+========================================
+ESTADOS DESHABILITADOS
+========================================
+*/
+
+.disabled-field{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+/*
+========================================
+ACCESIBILIDAD
+========================================
+*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+
+}
+
+/*
+========================================
+RESPONSIVE
+========================================
+*/
+
+@media (max-width:768px){
+
+    header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .flex{
+        flex-direction:column;
+    }
+
+    .jaguar-title{
+        font-size:2.2rem;
+    }
+
+    .form-container{
+        padding:25px;
+    }
+
+    .form-row{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    #backButton{
+        width:100%;
+        max-width:300px;
+    }
+
+}
